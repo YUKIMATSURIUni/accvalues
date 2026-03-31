@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AccValues - 加速主義価値観診断</title>
+    <meta name="description" content="35の質問に答えることで、あなたの価値観がどの加速主義（e/acc, U/Acc, L/Acc, R/Accなど）に近いかを診断するテストです。">
+    <meta name="keyword" content="AccValues, 加速主義, Accelerationism, e/acc, 価値観診断, 思想診断, 哲学">
+    
+    <meta property="og:site_name" content="AccValues">
+    <meta property="og:title" content="AccValues - 加速主義価値観診断">
+    <meta property="og:description" content="質問に答えることで、あなたの価値観がどの加速主義に最も近いかを診断するテストです。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href='reset.css' rel='stylesheet' type='text/css'>
+    <link href='style.css' rel='stylesheet' type='text/css'>
+    </head>
+
+<body>
+
+ <a href="https://github.com/" class="github-corner" aria-label="View source on Github">
+<svg width="80" height="80" viewBox="0 0 250 250" style="fill:#151513; color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+    
+<h1 class="top">AccValues</h1>
+<p style="text-align: center; font-size: 1.2rem; margin-top: -10px; margin-bottom: 20px;">加速主義価値観診断</p>
+  
+<hr>
+<button class="button start" onclick="location.href='instructions.html';">診断を開始する</button>
+
+<div class="index_wrapper">
+    <div class="section-wrapper">
+        <h2>AccValuesとは？</h2>
+        <div class="text-wrapper">
+            <p>AccValuesとは、現代思想・テクノロジーの潮流である「加速主義（Accelerationism）」の多様な派閥のうち、あなたがどの立場に最も近いかを分析するオープンソースの診断テストです。<br/><br/>
+            表示される各文に対してどの程度同意するか、5つの選択肢から直感で答えてください。選択に応じてスコアが計算され、最後まで回答すると、4つの軸に基づいたあなたの「加速の方向性」が可視化されます。<br/><br/>
+            質問は全部で<b><u><span id="numOfQuestions"></span>問</u></b>あり、通常5〜10分ほどで終わります。<b>※結果・回答は外部に一切送信・保存されませんのでご安心ください。</b></p>
+        </div>
+    </div>
+    <div class="section-wrapper">
+        <h2>結果について</h2>
+        <div class="text-wrapper">
+            <p>AccValuesでは、あなたのスタンスを以下の4つの対立する「軸」を用いて判定します。<br/><br/>
+            ・<b>経済・目的軸</b>（解放 ↔ 特異点）<br/>
+            ・<b>制御・世界観軸</b>（繁栄・構築 ↔ 無条件・自律）<br/>
+            ・<b>進行・限界軸</b>（加速・突破 ↔ 崩壊・転回）<br/>
+            ・<b>領域・主体軸</b>（マクロ構造 ↔ マイノリティ・脱領土化）<br/><br/>
+            また、このスコアの組み合わせを元に、現在登録されている<span id="numOfIdeologies"></span>種類の思想（e/acc、U/Acc、L/Acc、Z/Accなど）の中から、あなたに最も近いイデオロギーを算出します。<br/>
+            ※あくまで自己分析の目安であり、思想を厳密に定義するものではありません。エンターテイメントとしてお楽しみください！</p>
+        </div>
+    </div>
+</div>    
+<div class="index_wrapper">
+    <div class="section-wrapper">
+        <h2>結果が気に入らない / 加速が足りない！</h2>
+        <div class="text-wrapper">
+            <p>申し訳ありません！本ツールは発展途上のため、判定アルゴリズムや設問のニュアンスに偏りがある可能性があります。<br/>
+            「この質問を追加すべき」「この思想の定義はこう直すべき」といった改善案やプルリクエストがあれば、ぜひGitHubまでお寄せください。</p>
+        </div>
+    </div>
+</div>    
+<HR>
+<button class="button start" onclick="location.href='instructions.html';">診断を開始する</button>
+
+<script type="application/javascript" src="questions.js"></script>
+<script type="text/javascript">
+    document.getElementById("numOfQuestions").innerHTML = questions.length;
+</script>
+  <script type="application/javascript" src="ideologies.js"></script>
+<script type="text/javascript">
+    document.getElementById("numOfIdeologies").innerHTML = ideologies.length;
+</script>
+</body>
+</html>

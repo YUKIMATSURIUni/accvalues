@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+    
+    <title>診断結果｜AccValues</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href='reset.css' rel='stylesheet' type='text/css'>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.5.1/chart.min.js"></script>
+    <link href='style.css' rel='stylesheet' type='text/css'>
+    <script type="application/javascript" src="ideologies.js"></script>
+</head>
+
+<body>
+<h1 class="top">AccValues</h1>
+<hr>
+
+<h1>診断結果</h1>
+<div class="info_wrapper">
+    <div class="section-wrapper">
+        <h2>あなたにもっとも近い思想は..</h2>
+        <div class="text-wrapper">
+            <p>「<b><span id="ideology-label"></span></b>」です。</p>
+        </div>
+    </div>
+</div>
+
+<HR>
+<div class="section-wrapper">
+    <h3 class="results">経済・目的軸：<span class="weight-300" id="economic-label"></span></h3>
+    <div class="result_wrapper">
+        <div class="bar-wrapper">
+                <div class="bar equality" id="bar-econ-L"><div class="percent_text" id="econ-L"></div></div>
+                <div class="bar wealth" id="bar-econ-R"><div class="percent_text" id="econ-R"></div></div>
+        </div>
+        <div class="text-wrapper">  
+            <p class="result_desc_more"><span class="more"><b style="background-color:#f44336;color:#e7f3fe;">解放</b>のスコアが高い方は、資本主義のシステムをハックし、最終的に「人類の労働からの解放（ポスト資本主義）」や普遍的な豊かさを達成することを至高の目的とします。マルクス主義的なアプローチや富の再分配を支持する傾向にあります。<br><br><b style="background-color:#00897b;color:#e7f3fe;">特異点</b>のスコアが高い方は、テクノ資本主義の絶対的な推進による「シンギュラリティ（技術的特異点）への到達」そのものを目的とします。技術の進化を最優先し、結果としての格差拡大や一部への富の集中、あるいは既存の国家権力の解体を許容する傾向にあります。</span><a>説明</a></p>
+        </div>
+    </div>
+</div>
+
+<div class="section-wrapper">
+    <h3 class="results">制御・世界観軸：<span class="weight-300" id="diplomatic-label"></span></h3>
+    <div class="result_wrapper">
+        <div class="bar-wrapper">
+            <div class="bar might" id="bar-dipl-L"><div class="percent_text" id="dipl-L"></div></div>
+            <div class="bar peace" id="bar-dipl-R"><div class="percent_text" id="dipl-R"></div></div>
+        </div>
+        <div class="text-wrapper">
+            <p class="result_desc_more"><span class="more"><b style="background-color:#ff9800;color:#e7f3fe;">繁栄・構築</b>のスコアが高い方は、加速は人類の繁栄をもたらすものであり、人間が積極的にテクノロジーを「構築（ビルド）」し、方向付けるべきだとする人間至上主義的・楽観的な立場（e/acc等）です。<br><br><b style="background-color:#03a9f4;color:#e7f3fe;">無条件・自律</b>のスコアが高い方は、加速は人間のコントロールを超えた自律的プロセス（エントロピーの増大など）であり、人間の道徳や意図といった条件を設けるべきではないとする、脱政治的・非人間的な立場（U/Acc等）です。AIアライメントなどを人間の傲慢とみなす傾向があります。</span><a>説明</a></p>
+        </div>
+    </div>
+</div>
+<div class="section-wrapper">
+    <h3 class="results">進行・限界軸：<span class="weight-300" id="state-label"></span></h3>
+    <div class="result_wrapper">
+        <div class="bar-wrapper">
+            <div class="bar liberty" id="bar-govt-L"><div class="percent_text" id="govt-L"></div></div>
+            <div class="bar authority" id="bar-govt-R"><div class="percent_text" id="govt-R"></div></div>
+        </div>
+        <div class="text-wrapper">
+            <p class="result_desc_more"><span class="more"><b style="background-color:#ffeb3b;color:#222222;">加速・突破</b>のスコアが高い方は、資本主義の矛盾や社会問題を解決するには、それを破壊したり減速させたりするのではなく、さらに限界まで推し進め、突破口を開くしかないと考える立場です。脱成長などの思想には強く反対します。<br><br><b style="background-color:#3f51b5;color:#e7f3fe;">崩壊・転回</b>のスコアが高い方は、現在の社会・経済システムはすでにキャパシティを超えており、避けられない崩壊（あるいは緩やかな衰退）へ向かっているとする立場です。その悪化のプロセスの中にこそ、次なる社会への転回・好転の契機を探ろうとします（Z/Acc的視点）。</span><a>説明</a></p>
+        </div>
+    </div>
+</div>
+<div class="section-wrapper">
+    <h3 class="results">領域・主体軸：<span class="weight-300" id="society-label"></span></h3>
+    <div class="result_wrapper">
+        <div class="bar-wrapper">
+            <div class="bar tradition" id="bar-scty-L"><div class="percent_text" id="scty-L"></div></div>
+            <div class="bar progress" id="bar-scty-R"><div class="percent_text" id="scty-R"></div></div>
+        </div>  
+        <div class="text-wrapper">
+            <p class="result_desc_more"><span class="more"><b style="background-color:#8bc34a;color:#222222;">マクロ構造</b>のスコアが高い方は、国家、宇宙の物理法則、全体的な経済システムといったマクロな視点から加速のダイナミズムを論じる立場です。個人のアイデンティティよりも、全体構造の変容やインフラストラクチャーを重視します。<br><br><b style="background-color:#9c27b0;color:#e7f3fe;">マイノリティ</b>のスコアが高い方は、ドゥルーズの「脱領土化」などの概念を、ジェンダー論や人種資本主義といった領域に応用する立場です。マクロな社会構造だけでなく、マイノリティの抑圧からの解放や、私たち自身の身体・アイデンティティの変容に重きを置きます。</span><a>説明</a></p>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<div class="info_wrapper">
+    <div class="text-wrapper">
+        <p>本診断の結果は、URLをコピー、または下の画像を保存することでシェアできます（スクリーンショットも大歓迎です）。</p>
+    </div>
+    <div class="share">
+        <a id="btnDownload" download="accvalues_results.png" href="">画像として保存</a>
+        <p id="twitter-share-button"><a href="#">Tweet!</a></p>
+        <input id="copyTarget" type="text" value="" readonly>
+        <button id="btnCopyurl" onclick="copyToClipboard()">URLをコピー</button>
+    </div>
+</div>
+
+<img src="" id="banner" style="width: 100%; max-width: 800px; height: auto;">
+<HR>
+<button class="button" onclick="location.href='index.html';" style="background-color: #2196f3;">トップへ戻る</button><br>
+
+<script>
+    function getQueryVariable(variable)
+    {
+           var query = window.location.search.substring(1)
+           var vars = query.split("&")
+           for (var i=0;i<vars.length;i++) {
+                   var pair = vars[i].split("=")
+                   if(pair[0] == variable) {return pair[1]}
+           }
+           return(NaN);
+    }
+
+    function setBarValue(name, value) {
+        innerel = document.getElementById(name)
+        outerel = document.getElementById("bar-" + name)
+        outerel.style.width = (value + "%")
+        innerel.innerHTML = (value + "%")
+        if (value < 25) {
+            innerel.style.visibility = "hidden"
+        }
+    }
+
+    econArray = ["絶対的解放","解放主義","解放寄り","中立","特異点寄り","特異点主義","絶対的特異点"]
+    diplArray = ["絶対的構築","繁栄・構築","構築寄り","中立","自律寄り","無条件・自律","絶対的自律"]
+    govtArray = ["絶対的加速","加速主義","加速寄り","中立","崩壊寄り","崩壊・転回","絶対的崩壊"]
+    sctyArray = ["絶対的マクロ","マクロ構造","マクロ寄り","中立","マイノリティ寄り","マイノリティ主体","完全な脱領土化"]
+
+    function setLabel(val,ary) {
+        if (val > 100) { return "" } else
+        if (val > 90) { return ary[0] } else
+        if (val > 75) { return ary[1] } else
+        if (val > 60) { return ary[2] } else
+        if (val >= 40) { return ary[3] } else
+        if (val >= 25) { return ary[4] } else
+        if (val >= 10) { return ary[5] } else
+        if (val >= 0) { return ary[6] } else
+            {return ""}
+    }
+
+    val_econ_L  = getQueryVariable("e")
+    val_dipl_L  = getQueryVariable("d")
+    val_govt_L  = getQueryVariable("g")
+    val_scty_L  = getQueryVariable("s")
+    val_econ_R  = (100 - val_econ_L).toFixed(1)
+    val_dipl_R  = (100 - val_dipl_L).toFixed(1)
+    val_govt_R  = (100 - val_govt_L).toFixed(1)
+    val_scty_R  = (100 - val_scty_L).toFixed(1)
+
+    setBarValue("econ-L", val_econ_L)
+    setBarValue("econ-R", val_econ_R)
+    setBarValue("dipl-L", val_dipl_L)
+    setBarValue("dipl-R", val_dipl_R)
+    setBarValue("govt-L", val_govt_L)
+    setBarValue("govt-R", val_govt_R)
+    setBarValue("scty-L", val_scty_L)
+    setBarValue("scty-R", val_scty_R)
+
+    document.getElementById("economic-label").innerHTML = setLabel(val_econ_L, econArray)
+    document.getElementById("diplomatic-label").innerHTML = setLabel(val_dipl_L, diplArray)
+    document.getElementById("state-label").innerHTML = setLabel(val_govt_L, govtArray)
+    document.getElementById("society-label").innerHTML = setLabel(val_scty_L, sctyArray)
+
+    ideology = ""
+    ideodist = Infinity
+    for (var i = 0; i < ideologies.length; i++) {
+        dist = 0
+        dist += Math.pow(Math.abs(ideologies[i].stats.econ - val_econ_L), 2)
+        dist += Math.pow(Math.abs(ideologies[i].stats.govt - val_govt_L), 2)
+        dist += Math.pow(Math.abs(ideologies[i].stats.dipl - val_dipl_L), 1.73856063)
+        dist += Math.pow(Math.abs(ideologies[i].stats.scty - val_scty_L), 1.73856063)
+        if (dist < ideodist) {
+            ideology = ideologies[i].name
+            ideodist = dist
+        }
+    }
+    document.getElementById("ideology-label").innerHTML = ideology
+
+    //Twitter
+    const current_url = location.href;
+    const current_url_encoded = encodeURIComponent(current_url);
+    const tweetTextBefore = "私の加速主義のスタンスは「";
+    const tweetTextAfter = "」でした！ #AccValues";
+    const concatenated_str = tweetTextBefore + ideology + tweetTextAfter;
+    const con_encoded = encodeURIComponent(concatenated_str);
+    document.getElementById('twitter-share-button').innerHTML = '<a href=\"https://twitter.com/share?url=' + current_url_encoded + '&text=' + con_encoded + '\">Tweet!</a>';
+
+    //Copy Result URL
+    function copyResultURL(){
+        const inputTarget = document.getElementById('copyTarget');
+        inputTarget.value = current_url;  
+    }
+    copyResultURL()
+    
+    function copyToClipboard() {
+        var copyTarget = document.getElementById("copyTarget");
+        copyTarget.select();
+        document.execCommand("Copy");
+        alert("結果URLをコピーしました！");
+    }
+
+    //Date
+    var month = new Array();
+    month= ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep","Oct", "Nov", "Dec"];
+    let today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = month[today.getMonth()]; 
+    const yy = (today.getFullYear() - 2000);
+    today = mm + ' ' + dd + ', ' + '\''+yy;
+
+    //Canvas
+    window.onload = function() {
+        var c = document.createElement("canvas")
+        var ctx = c.getContext("2d")
+        c.width = 800;
+        c.height = 650;
+        ctx.fillStyle = "#EEEEEE"
+        ctx.fillRect(0,0,800,650);
+
+        // バーの背景
+        ctx.fillStyle="#222222"
+        ctx.fillRect(120, 180, 560, 80)
+        ctx.fillRect(120, 300, 560, 80)
+        ctx.fillRect(120, 420, 560, 80)
+        ctx.fillRect(120, 540, 560, 80)
+
+        // バーの描画
+        ctx.fillStyle="#f44336"
+        ctx.fillRect(120, 184, 5.6*val_econ_L-2, 72)
+        ctx.fillStyle="#00897b"
+        ctx.fillRect(682-5.6*val_econ_R, 184, 5.6*val_econ_R-2, 72)
+        
+        ctx.fillStyle="#ff9800"
+        ctx.fillRect(120, 304, 5.6*val_dipl_L-2, 72)
+        ctx.fillStyle="#03a9f4"
+        ctx.fillRect(682-5.6*val_dipl_R, 304, 5.6*val_dipl_R-2, 72)
+        
+        ctx.fillStyle="#ffeb3b"
+        ctx.fillRect(120, 424, 5.6*val_govt_L-2, 72)
+        ctx.fillStyle="#3f51b5"
+        ctx.fillRect(682-5.6*val_govt_R, 424, 5.6*val_govt_R-2, 72)
+        
+        ctx.fillStyle="#8bc34a"
+        ctx.fillRect(120, 544, 5.6*val_scty_L-2, 72)
+        ctx.fillStyle="#9c27b0"
+        ctx.fillRect(682-5.6*val_scty_R, 544, 5.6*val_scty_R-2, 72)
+
+        // テキスト描画
+        ctx.fillStyle="#222222"
+        ctx.font="700 50px 'Noto Sans JP'"
+        ctx.textAlign="left"
+        ctx.fillText("AccValues", 20, 90)
+        ctx.font="45px 'Noto Sans JP'"
+        ctx.fillText(ideology, 20, 140)
+
+        ctx.textAlign="left"
+        if (val_econ_L  > 30) {ctx.fillText(val_econ_L + "%", 130, 237.5)}
+        if (val_dipl_L  > 30) {ctx.fillText(val_dipl_L + "%", 130, 357.5)}
+        if (val_govt_L  > 30) {ctx.fillText(val_govt_L + "%", 130, 477.5)}
+        if (val_scty_L  > 30) {ctx.fillText(val_scty_L + "%", 130, 597.5)}
+        ctx.textAlign="right"
+        if (val_econ_R  > 30) {ctx.fillText(val_econ_R + "%", 670, 237.5)}
+        if (val_dipl_R  > 30) {ctx.fillText(val_dipl_R + "%", 670, 357.5)}
+        if (val_govt_R  > 30) {ctx.fillText(val_govt_R + "%", 670, 477.5)}
+        if (val_scty_R  > 30) {ctx.fillText(val_scty_R + "%", 670, 597.5)}
+
+        ctx.font="300 30px 'Noto Sans JP'"
+        ctx.fillText(today, 780, 90)
+        ctx.textAlign="center"
+        ctx.fillText("目的: " + document.getElementById("economic-label").innerHTML, 400, 175)
+        ctx.fillText("制御: " + document.getElementById("diplomatic-label").innerHTML, 400, 295)
+        ctx.fillText("限界: " + document.getElementById("state-label").innerHTML, 400, 415)
+        ctx.fillText("領域: " + document.getElementById("society-label").innerHTML, 400, 535)
+
+        document.getElementById("banner").src = c.toDataURL();
+        
+        document.getElementById("btnDownload").addEventListener('click', function(){
+            this.href = c.toDataURL();
+        }); 
+    }
+</script>
+    
+<script>
+    document.querySelectorAll(".result_desc_more").forEach(function (p) {
+        p.querySelector("a").addEventListener("click", function myFunction() {
+                p.classList.toggle("show");
+                this.textContent = p.classList.contains("show") ? "隠す" : "説明";
+        });
+    });
+</script>
+
+</body>
+</html>
